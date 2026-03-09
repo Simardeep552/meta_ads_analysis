@@ -1,350 +1,106 @@
-# Meta Ads Performance Analysis Dashboard
+# 📊 Meta Ads Performance Analysis Dashboard
 
-# Project Overview
+## 📝 Project Overview
+This project focuses on analyzing **Meta (Facebook & Instagram) advertising campaign performance** using Power BI. The goal is to evaluate campaign effectiveness, understand audience engagement patterns, and provide data-driven insights to optimize marketing strategies.
 
-# 
+The dashboard tracks key metrics such as impressions, clicks, engagements, and conversions to help marketing teams make better decisions regarding targeting, budget allocation, and campaign performance.
 
-# This project analyzes Meta (Facebook \& Instagram) advertising campaign performance using Power BI.
+---
+<img width="780" height="401" alt="Screenshot 2026-03-09 230124" src="https://github.com/user-attachments/assets/49ed1913-9260-437e-bc92-560d7db3b595" />
 
-# The goal of this dashboard is to evaluate campaign effectiveness, understand audience engagement patterns, and optimize marketing strategies based on data-driven insights.
+<img width="780" height="401" alt="Screenshot 2026-03-09 230342" src="https://github.com/user-attachments/assets/557c57f7-4340-472f-b112-90d9b0aadb8e" />
 
-# 
 
-# The dashboard tracks key metrics such as impressions, clicks, engagements, conversions, and advertising efficiency to help marketing teams make better decisions regarding targeting, budget allocation, and campaign performance.
+## 🎯 Business Problem
 
-# 
+Marketing teams run multiple advertising campaigns across platforms, but identifying which specific campaigns, audiences, and ad formats perform best can be challenging. 
 
-# Business Problem
+This project creates a **centralized performance dashboard** that allows stakeholders to:
+* **Monitor** campaign performance in real-time.
+* **Identify** high-performing ad formats.
+* **Analyze** audience engagement by demographics and geography.
+* **Optimize** advertising budgets for better ROI.
 
-# 
+---
 
-# Marketing teams run multiple advertising campaigns across Facebook and Instagram, but it can be difficult to track which campaigns, audiences, and ad formats perform the best.
+## 🗂️ Dataset Description
+The dataset follows a **Star Schema Data Model** and includes:
 
-# 
+1. **`ad_events` (Fact Table):** User interactions (impressions, clicks, comments, shares, and purchases).
+2. **`ads`:** Advertisement details (platform, ad type, targeting).
+3. **`campaigns`:** Campaign-level data (budget allocation, duration).
+4. **`users`:** Demographic information (gender, age group, location, interests).
 
-# This project solves that problem by creating a centralized performance dashboard that allows stakeholders to:
+---
 
-# 
+## 📈 Key Performance Indicators (KPIs)
+The following metrics were calculated using **DAX**:
 
-# Monitor campaign performance in real time
+| Metric | Description | Formula |
+| :--- | :--- | :--- |
+| **CTR** | Click-Through Rate | $Clicks / Impressions$ |
+| **Engagement Rate** | User interaction level | $Engagements / Impressions$ |
+| **Conversion Rate** | Sales efficiency | $Purchases / Clicks$ |
+| **Purchase Rate** | Overall success | $Purchases / Impressions$ |
 
-# 
+---
 
-# Identify high-performing ad formats
+## 🖥️ Dashboard Features
+* **Audience Insights:** Donut charts for Gender and Bar charts for Age Group.
+* **Geographic Analysis:** Map visualizations identifying top-performing countries.
+* **Time-Based Trends:** Calendar heat maps and hourly engagement analysis.
+* **Platform Comparison:** Performance breakdown between Facebook vs. Instagram.
 
-# 
+---
 
-# Analyze audience engagement by demographics
+## 💡 Key Insights
+* **Format Performance:** Video and Story ads outperform static image or carousel ads.
+* **Top Audience:** Young adults (18–30) are the most active segment.
+* **Timing:** Engagement peaks during afternoon and evening hours.
+* **Optimization Need:** High engagement but low purchase conversion suggests a need to optimize **landing pages** and **retargeting strategies**.
 
-# 
+---
 
-# Understand geographic performance
+## 🛠️ Tools & Technologies Used
+* **Power BI:** Data visualization and dashboard development.
+* **DAX (Data Analysis Expressions):** Complex KPI calculations.
+* **Power Query:** Data transformation and ETL.
+* **Data Modeling:** Star schema relationship design.
 
-# 
+---
 
-# Optimize advertising budgets for better ROI
+## 📂 Project Structure
+```text
+Meta-Ads-Performance-Analysis
+│
+├── Data
+│   ├── ad_events.csv
+│   ├── ads.csv
+│   ├── campaigns.csv
+│   └── users.csv
+│
+├── Dashboard
+│   └── Meta_Ads_Performance.pbix
+│
+├── Documentation
+│   ├── Business Requirements Document
+│   ├── Domain Knowledge Document
+│   └── Dashboard Insights
+│
+└── README.md
+```
 
-# 
+## 🚀 Getting Started
 
-# Dataset Description
+To explore this project locally, follow these steps:
 
-# 
+### 1. Clone the Repository
+Open your terminal or command prompt and run the following commands:
 
-# The dataset simulates Meta Ads Performance Data and contains information related to campaigns, advertisements, user demographics, and interaction events.
-
-# 
-
-# Main Tables
-
-# 
-
-# 1\. ad\_events (Fact Table)
-
-# 
-
-# Stores user interaction events such as impressions, clicks, comments, shares, and purchases.
-
-# 
-
-# Used to calculate key performance metrics.
-
-# 
-
-# 2\. ads
-
-# 
-
-# Contains advertisement details including platform, ad type, and targeting information.
-
-# 
-
-# 3\. campaigns
-
-# 
-
-# Stores campaign-level information such as budget allocation and campaign duration.
-
-# 
-
-# 4\. users
-
-# 
-
-# Contains demographic information about users including gender, age group, location, and interests.
-
-# 
-
-# The dataset follows a Star Schema Data Model.
-
-# 
-
-# Key Performance Indicators (KPIs)
-
-# 
-
-# The dashboard analyzes several important marketing metrics:
-
-# 
-
-# Impressions – Number of times ads were displayed
-
-# 
-
-# Clicks – Number of user clicks on ads
-
-# 
-
-# Engagements – Total interactions (Clicks + Shares + Comments)
-
-# 
-
-# Purchases – Number of conversions
-
-# 
-
-# Click Through Rate (CTR) – Clicks / Impressions
-
-# 
-
-# Engagement Rate – Engagements / Impressions
-
-# 
-
-# Conversion Rate – Purchases / Clicks
-
-# 
-
-# Purchase Rate – Purchases / Impressions
-
-# 
-
-# Total Budget
-
-# 
-
-# Average Budget per Campaign
-
-# 
-
-# Dashboard Features
-
-# 
-
-# The Power BI dashboard provides multiple interactive visualizations to analyze advertising performance.
-
-# 
-
-# Audience Insights
-
-# 
-
-# Engagement by Gender (Donut Chart)
-
-# 
-
-# Engagement by Age Group (Bar Chart)
-
-# 
-
-# Geographic Analysis
-
-# 
-
-# Campaign performance by Country (Map Visualization)
-
-# 
-
-# Time-Based Analysis
-
-# 
-
-# Calendar Heat Map to identify monthly trends
-
-# 
-
-# Weekly Trend Analysis by ad type
-
-# 
-
-# Hourly Engagement Trend
-
-# 
-
-# Ad Performance Analysis
-
-# 
-
-# Performance comparison across different ad types
-
-# 
-
-# Platform comparison between Facebook and Instagram
-
-# 
-
-# Key Insights
-
-# 
-
-# Advertisements generate high engagement and strong visibility.
-
-# 
-
-# CTR and Engagement Rate are significantly above industry average, indicating strong ad creatives.
-
-# 
-
-# Video and Story advertisements perform better than image or carousel ads.
-
-# 
-
-# The most active audience segment is young adults aged 18–30.
-
-# 
-
-# Engagement peaks during afternoon and evening hours.
-
-# 
-
-# Despite strong engagement, purchase conversion rates remain relatively low, suggesting opportunities to optimize landing pages and retargeting strategies.
-
-# 
-
-# Tools \& Technologies Used
-
-# 
-
-# Power BI – Data visualization and dashboard development
-
-# 
-
-# DAX (Data Analysis Expressions) – Calculating KPIs and metrics
-
-# 
-
-# Power Query – Data transformation and preparation
-
-# 
-
-# Data Modeling – Star schema relationship design
-
-# 
-
-# Project Structure
-
-# Meta-Ads-Performance-Analysis
-
-# │
-
-# ├── Data
-
-# │   ├── ad\_events.csv
-
-# │   ├── ads.csv
-
-# │   ├── campaigns.csv
-
-# │   └── users.csv
-
-# │
-
-# ├── Dashboard
-
-# │   └── Meta\_Ads\_Performance.pbix
-
-# │
-
-# ├── Documentation
-
-# │   ├── Business Requirements Document
-
-# │   ├── Domain Knowledge Document
-
-# │   └── Dashboard Insights
-
-# │
-
-# └── README.md
-
-# 
-
-# Example:
-
-# 
-
-# Campaign Performance Overview
-
-# 
-
-# Audience Demographics Analysis
-
-# 
-
-# Time-Based Engagement Trends
-
-# 
-
-# Conclusion
-
-# 
-
-# This project demonstrates how data analytics and visualization can help businesses evaluate marketing performance and improve advertising strategies.
-
-# 
-
-# By analyzing campaign data, organizations can:
-
-# 
-
-# Optimize advertising budgets
-
-# 
-
-# Target the right audience segments
-
-# 
-
-# Improve conversion strategies
-
-# 
-
-# Maximize return on marketing investment
-
-# 
-
-# Author
-
-# 
-
-# Simardeep Kaur
-
-# 
-
-# Aspiring Data Analyst passionate about data analytics, business intelligence, and data visualization.
-
-# 
-
-# LinkedIn:
-
-# https://www.linkedin.com/in/simardeep-kaurr
-
+```bash
+# Clone the repository
+git clone [https://github.com/your-username/Meta-Ads-Performance-Analysis.git](https://github.com/your-username/Meta-Ads-Performance-Analysis.git)
+
+# Navigate into the project directory
+cd Meta-Ads-Performance-Analysis
+```
